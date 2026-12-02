@@ -33,7 +33,7 @@ a, summary { touch-action: manipulation; -webkit-tap-highlight-color: #164e4820;
 .skip-link { position: absolute; inset: .5rem auto auto .5rem; z-index: 1; padding: 12px; background: white; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 
-/* Masthead and download shortcut */
+/* Masthead */
 .site-header, .site-header nav, .brand { display: flex; align-items: center; }
 .site-header { min-height: 74px; justify-content: space-between; gap: 1.5rem; }
 .site-header nav { gap: clamp(1rem, 2.6vw, 2.25rem); }
@@ -45,23 +45,13 @@ nav a { font-size: .875rem; font-weight: 500; }
   content: ""; width: .72em; height: .72em; margin-left: .36em; background: currentColor;
   clip-path: polygon(12% 0,100% 0,100% 88%,82% 88%,82% 31%,13% 100%,0 87%,69% 18%,12% 18%);
 }
-.page-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--gutter);
-  align-items: center;
-  padding-block: clamp(2.25rem, 5.8vw, 5rem);
-  border-top: 1px solid var(--ink);
-}
-h1 { font-weight: 600; font-size: clamp(3.15rem, 8.3vw, 6.5rem); line-height: .98; }
-.page-heading p { max-width: 44ch; margin-top: 1.15rem; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.2rem); line-height: 1.4; }
-.jump-downloads { color: var(--green); display: block; min-width: 44px; min-height: 44px; }
-.download-mark {
-  display: block;
-  width: clamp(4rem, 13.5vw, 10.5rem);
-  aspect-ratio: 1;
-  background: currentColor;
-  clip-path: polygon(32% 0,68% 0,68% 4%,32% 4%,32% 8%,68% 8%,68% 16%,32% 16%,32% 20%,68% 20%,68% 53%,100% 53%,50% 100%,0 53%,32% 53%);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Release information occupies the left column of each installer list. */
@@ -163,9 +153,6 @@ li + li { margin-top: .55rem; }
   .site-header { flex-wrap: wrap; align-content: center; gap: 0 1rem; padding-block: 7px; }
   .site-header nav { flex-wrap: wrap; column-gap: clamp(.55rem, 3vw, 1rem); }
   .site-header nav a { font-size: .8125rem; }
-  .page-heading { gap: 1rem; padding-block: 2rem; align-items: start; }
-  .page-heading p { margin-top: .9rem; max-width: 38ch; }
-  .download-mark { width: clamp(42px, 10vw, 62px); }
   .channel, .section { grid-template-columns: 1fr; gap: 1.25rem; }
   .channel { padding-block: 20px 10px; gap: .5rem; }
   .channel-header { padding-top: 0; }
@@ -180,8 +167,6 @@ li + li { margin-top: .55rem; }
   .release-links a, .download-footnote a, .change-source, .changelog-fallback a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (max-width: 370px) {
-  h1 { font-size: 2.8rem; }
-  .page-heading { gap: .5rem; }
   .download-button { gap: 7px; padding-inline: .55rem; }
   .download-row { grid-template-columns: minmax(0, 1fr) 9.2rem; }
 }
