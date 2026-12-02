@@ -8,21 +8,21 @@ const PLATFORMS = [
     name: "macOS",
     architecture: "Apple Silicon · ARM64",
     format: "DMG",
-    system: "macOS 12+",
+    system: "12+",
   },
   {
     key: "macos_x64",
     name: "macOS",
     architecture: "Intel · x86_64",
     format: "DMG",
-    system: "macOS 12+",
+    system: "12+",
   },
   {
     key: "windows_x64",
     name: "Windows",
     architecture: "64-bit · x64",
-    format: "Setup EXE",
-    system: "Windows 10 / 11",
+    format: "EXE",
+    system: "10 / 11",
   },
 ];
 
@@ -53,83 +53,72 @@ function link(text, url, className = "") {
   return node;
 }
 
+const releaseDate = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const fileSize = new Intl.NumberFormat(undefined, {maximumFractionDigits: 1});
+
+function publishedTime(timestamp) {
+  const time = element("time", "", releaseDate.format(new Date(timestamp)));
+  time.dateTime = timestamp;
+  return time;
+}
+
 function renderChannel(channel, release) {
   const nightly = channel === "nightly";
   const label = nightly ? "Nightly" : "Stable";
   const article = element(
     "article",
-    `channel${release ? "" : " channel-empty"}`,
+    `channel ${channel}${release ? "" : " channel-empty"}`,
   );
   article.setAttribute("aria-labelledby", `${channel}-title`);
-  const header = element("div", "channel-header");
-  const heading = element("div");
-  const title = element("div", "channel-title");
-  const h3 = element(
-    "h2",
-    "",
-    release ? label : `${label} release coming soon`,
-  );
-  h3.id = `${channel}-title`;
-  title.append(h3);
-  if (release && nightly) {
-    title.append(element("span", "pill", "Development build"));
-  }
-  heading.append(title);
-  header.append(heading);
+  const header = element("header", "channel-header");
+  const title = element("h2", "", label);
+  title.id = `${channel}-title`;
+  header.append(title);
   article.append(header);
-  if (!release) return article;
+  if (!release) {
+    article.append(element("p", "availability", `${label} release coming soon`));
+    return article;
+  }
 
+  header.append(element("p", "channel-purpose", nightly ? "Development build" : "For regular use"));
   const meta = element("p", "release-meta");
-  const date = new Date(release.published_at);
-  if (!Number.isFinite(date.getTime())) throw new Error("Invalid release date");
-  const time = element(
-    "time",
-    "",
-    new Intl.DateTimeFormat("en", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(date),
-  );
-  time.dateTime = release.published_at;
-  meta.append(element("span", "version", `v${release.version}`), time);
+  const version = element("span", "version", `v${release.version}`);
+  version.translate = false;
+  meta.append(version, publishedTime(release.published_at));
   header.append(meta);
 
   const grid = element("div", "download-grid");
   for (const platform of PLATFORMS) {
-    const card = element("div", "download-card");
-    card.append(
-      element("h3", "", platform.name),
-      element("p", "architecture", platform.architecture),
-    );
+    const row = element("div", "download-row");
+    const platformInfo = element("div", "platform");
+    const name = element("h3", "", platform.name);
+    name.append(element("span", "system", platform.system));
+    platformInfo.append(name, element("p", "architecture", platform.architecture));
+    row.append(platformInfo);
     const asset = release.installers[platform.key];
     if (asset) {
       const button = link(
         `Download ${platform.format}`,
         safeReleaseURL(asset.url, true),
-        "button primary",
+        "download-button",
       );
       button.setAttribute(
         "aria-label",
         `Download ${label} ${release.version} for ${platform.name} ${platform.architecture} (${platform.format})`,
       );
-      const arrow = element("span", "", "↓");
-      arrow.setAttribute("aria-hidden", "true");
-      button.append(arrow);
-      const size = new Intl.NumberFormat("en", {
-        maximumFractionDigits: 1,
-      }).format(asset.size / 1000000);
-      card.append(
-        button,
-        element("p", "asset-detail", `${platform.system} · ${size} MB`),
-      );
+      const size = fileSize.format(asset.size / 1000000);
+      row.append(element("span", "file-size", `${size}\u00a0MB`), button);
     } else {
-      card.append(
+      row.append(
         element("p", "unavailable", "Not available for this release"),
       );
     }
-    grid.append(card);
+    grid.append(row);
   }
   const links = element("div", "release-links");
   links.append(link("Release notes", safeReleaseURL(release.url)));
@@ -137,7 +126,8 @@ function renderChannel(channel, release) {
     links.append(
       link("SHA256 checksums", safeReleaseURL(release.checksums.url, true)),
     );
-  article.append(grid, links);
+  header.append(links);
+  article.append(grid);
   return article;
 }
 
@@ -232,13 +222,36 @@ function renderNotes(notes) {
   return content;
 }
 
+function syncOpenNotes(container, rows) {
+  function restore() {
+    const selected = new URLSearchParams(location.search).getAll("note");
+    rows.forEach((row, index) => {
+      row.open = selected.length ? selected.includes(row.dataset.tag) : index === 0;
+    });
+  }
+  restore();
+  window.addEventListener("popstate", restore);
+  container.addEventListener("toggle", () => {
+    const url = new URL(location.href);
+    const expanded = rows.filter(row => row.open);
+    url.searchParams.delete("note");
+    if (!expanded.length) url.searchParams.append("note", "");
+    else if (expanded.length !== 1 || expanded[0] !== rows[0]) {
+      for (const row of expanded) url.searchParams.append("note", row.dataset.tag);
+    }
+    if (url.search === location.search) return;
+    url.hash = "changelog";
+    history.replaceState(history.state, "", url);
+  }, true);
+}
+
 function renderChangelog(entries) {
   const container = document.getElementById("changelog-entries");
   // A legacy snapshot can still supply working downloads during an API outage.
   if (entries === undefined) return;
   try {
     if (!Array.isArray(entries)) throw new Error("Invalid changelog");
-    const rows = entries.map((entry, index) => {
+    const rows = entries.map(entry => {
       if (
         !["stable", "nightly"].includes(entry.channel) ||
         typeof entry.notes !== "string"
@@ -246,28 +259,17 @@ function renderChangelog(entries) {
         throw new Error("Invalid changelog entry");
       }
       const details = element("details", "changelog-entry");
-      details.open = index === 0;
+      details.dataset.tag = entry.tag;
       const summary = element("summary");
       summary.append(element("span", "change-version", `v${entry.version}`));
       summary.append(
         element(
           "span",
-          "pill",
+          "change-channel",
           entry.channel === "stable" ? "Stable" : "Nightly",
         ),
       );
-      const time = element(
-        "time",
-        "change-date",
-        new Intl.DateTimeFormat("en", {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-          timeZone: "UTC",
-        }).format(new Date(entry.published_at)),
-      );
-      time.dateTime = entry.published_at;
-      summary.append(time);
+      summary.append(publishedTime(entry.published_at));
       const notes = renderNotes(entry.notes);
       notes.append(
         link(
@@ -290,6 +292,7 @@ function renderChangelog(entries) {
             ),
           ]),
     );
+    if (rows.length) syncOpenNotes(container, rows);
   } catch {
     // Keep the static GitHub link if changelog data cannot be rendered.
   }
@@ -304,6 +307,7 @@ async function loadReleases() {
     let data = embedded ? JSON.parse(embedded.textContent) : null;
     if (data === null) {
       // Keep an unbuilt local checkout usable for previewing the website.
+      status.textContent = "Loading release information…";
       const response = await fetch("./releases.json", {
         cache: "no-cache",
         signal: AbortSignal.timeout(10000),
@@ -330,7 +334,7 @@ async function loadReleases() {
   } catch {
     status.replaceChildren(
       document.createTextNode("Download information could not be loaded. "),
-      link("View available installers on GitHub Releases ↗", RELEASES_URL),
+      link("View available installers on GitHub Releases", RELEASES_URL),
     );
   }
 }
