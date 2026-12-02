@@ -66,7 +66,7 @@ ties (for example, `nightly.10` follows `nightly.9`).
   qualify. Use the exact API `browser_download_url`, never construct filenames.
 - Missing platforms show an availability message with no download link. Missing
   stable builds show “Stable release coming soon” above the clearly labeled
-  Nightly section. Missing checksum files produce no checksum link.
+  Nightly section.
 - An incomplete latest release remains the latest release. Missing platforms
   are not silently filled with older versions. The next refresh discovers late
   uploads. Ambiguous installers fail the refresh rather than guess.
@@ -199,7 +199,7 @@ development or validation.
    rules require it. No extra secrets are needed.
 5. Wait for the build and deployment jobs to succeed. Visit
    <https://venkatkidambi.github.io/teensy-panel-releases/> and verify all available
-   download buttons, release notes, checksums, and installation sections.
+   download buttons, release notes, and installation sections.
 
 If the files are pushed before Pages is enabled, the deployment job will fail
 without creating a Pages site. Enable Pages manually, then rerun the workflow.

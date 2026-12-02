@@ -81,7 +81,7 @@ h1 { font-weight: 600; font-size: clamp(3.15rem, 8.3vw, 6.5rem); line-height: .9
 .version { font-weight: 600; color: var(--green); }
 .release-meta time { color: var(--muted); font-size: .8125rem; }
 .release-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 10px; }
-.release-links a, .download-footnote a, .site-footer a, .change-source { display: inline-flex; align-items: center; min-height: 30px; font-size: .8125rem; }
+.release-links a, .download-footnote a, .change-source { display: inline-flex; align-items: center; min-height: 30px; font-size: .8125rem; }
 .download-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 10.5rem;
@@ -110,9 +110,9 @@ h1 { font-weight: 600; font-size: clamp(3.15rem, 8.3vw, 6.5rem); line-height: .9
 .channel-empty { align-items: baseline; }
 .channel-empty h2 { font-size: 1.5rem; }
 .release-status:not(:empty), .notice { padding: 14px 18px; background: #edf3f1; color: var(--green); }
-.download-footnote, .site-footer { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gutter); color: var(--muted); }
+.download-footnote { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gutter); color: var(--muted); }
 .download-footnote { border-top: 1px solid var(--rule); padding-block: 14px 28px; font-size: .85rem; }
-.download-footnote p, .site-footer p { max-width: 68ch; }
+.download-footnote p { max-width: 68ch; }
 
 /* Guides and release notes follow the same column as the installer rows. */
 .section { padding-block: clamp(2rem, 4vw, 3.5rem); }
@@ -144,9 +144,7 @@ li + li { margin-top: .55rem; }
 .change-notes { padding: .5rem .25rem 1.5rem; max-width: 70ch; }
 .change-notes > * + * { margin-top: .75rem; }
 .change-notes pre { white-space: pre-wrap; background: #f5f6f5; padding: 1rem; }
-.change-notes code, footer code { overflow-wrap: anywhere; }
-.site-footer { padding-block: 20px max(32px, env(safe-area-inset-bottom)); font-size: .8125rem; }
-.site-footer p { margin: 0; }
+.change-notes code { overflow-wrap: anywhere; }
 #changelog { border-bottom: 1px solid var(--ink); }
 
 @media (max-width: 850px) {
@@ -175,11 +173,11 @@ li + li { margin-top: .55rem; }
   .release-links { margin: 0; }
   .download-grid { border-top: 1px solid var(--rule); }
   .download-row { padding-block: 12px; }
-  .download-footnote, .site-footer { flex-direction: column; gap: 0; }
+  .download-footnote { flex-direction: column; gap: 0; }
   .download-footnote { padding-bottom: 12px; }
   .section-description { max-width: 55ch; }
   .section { padding-block: 1.85rem; }
-  .release-links a, .download-footnote a, .site-footer a, .change-source, .changelog-fallback a { min-height: 44px; display: inline-flex; align-items: center; }
+  .release-links a, .download-footnote a, .change-source, .changelog-fallback a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (max-width: 370px) {
   h1 { font-size: 2.8rem; }
@@ -188,5 +186,5 @@ li + li { margin-top: .55rem; }
   .download-row { grid-template-columns: minmax(0, 1fr) 9.2rem; }
 }
 @media (pointer: coarse) {
-  .release-links a, .download-footnote a, .site-footer a, .change-source, .changelog-fallback a { min-height: 44px; display: inline-flex; align-items: center; }
+  .release-links a, .download-footnote a, .change-source, .changelog-fallback a { min-height: 44px; display: inline-flex; align-items: center; }
 }

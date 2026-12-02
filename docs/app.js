@@ -122,10 +122,6 @@ function renderChannel(channel, release) {
   }
   const links = element("div", "release-links");
   links.append(link("Release notes", safeReleaseURL(release.url)));
-  if (release.checksums)
-    links.append(
-      link("SHA256 checksums", safeReleaseURL(release.checksums.url, true)),
-    );
   header.append(links);
   article.append(grid);
   return article;
