@@ -1,71 +1,166 @@
 {
   "changelog": [
     {
-      "channel": "nightly",
-      "notes": "Compared with [0.2.0-nightly.7.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.7.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
-      "published_at": "2026-10-20T12:06:09Z",
-      "tag": "nightly-0.2.0-nightly.8.1",
-      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.8.1",
-      "version": "0.2.0-nightly.8.1"
+      "channel": "stable",
+      "notes": "Compared with [0.2.0](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/v0.2.0).\n\n**New changes**\n\n- Release 0.2.1 with a Swiss-style bench console, clearer live plots, and accessible chart exports\n- motion planner\n- Add optional Zeiss ZEN image trigger for experiments\n- Stream experiment batches to the desktop for long runs",
+      "published_at": "2026-12-14T21:52:21Z",
+      "tag": "v0.2.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/v0.2.1",
+      "version": "0.2.1"
     },
     {
       "channel": "nightly",
-      "notes": "Compared with [0.2.0-nightly.6.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.6.1).\n\n**New changes**\n\n- Show release changes and distinguish routine nightly rebuilds",
-      "published_at": "2026-10-19T22:18:28Z",
-      "tag": "nightly-0.2.0-nightly.7.1",
-      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.7.1",
-      "version": "0.2.0-nightly.7.1"
+      "notes": "Compared with [0.2.0-nightly.65.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.65.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-13T22:03:00Z",
+      "tag": "nightly-0.2.0-nightly.66.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.66.1",
+      "version": "0.2.0-nightly.66.1"
     },
     {
       "channel": "nightly",
-      "notes": "Compared with [0.2.0-nightly.4.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.4.1).\n\n**New changes**\n\n- Polish firmware confirmation and remove redundant UI labels",
-      "published_at": "2026-10-19T21:50:30Z",
-      "tag": "nightly-0.2.0-nightly.6.1",
-      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.6.1",
-      "version": "0.2.0-nightly.6.1"
+      "notes": "Compared with [0.2.0-nightly.64.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.64.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-12T22:35:58Z",
+      "tag": "nightly-0.2.0-nightly.65.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.65.1",
+      "version": "0.2.0-nightly.65.1"
     },
     {
       "channel": "nightly",
-      "notes": "**Initial nightly release.** This is the first published release on this channel.",
-      "published_at": "2026-10-19T20:52:48Z",
-      "tag": "nightly-0.2.0-nightly.4.1",
-      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.4.1",
-      "version": "0.2.0-nightly.4.1"
+      "notes": "Compared with [0.2.0-nightly.63.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.63.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-11T23:53:47Z",
+      "tag": "nightly-0.2.0-nightly.64.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.64.1",
+      "version": "0.2.0-nightly.64.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.62.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.62.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-10T23:16:55Z",
+      "tag": "nightly-0.2.0-nightly.63.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.63.1",
+      "version": "0.2.0-nightly.63.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.60.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.60.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-09T21:28:34Z",
+      "tag": "nightly-0.2.0-nightly.62.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.62.1",
+      "version": "0.2.0-nightly.62.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.59.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.59.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-07T20:02:38Z",
+      "tag": "nightly-0.2.0-nightly.60.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.60.1",
+      "version": "0.2.0-nightly.60.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.58.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.58.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-06T15:59:54Z",
+      "tag": "nightly-0.2.0-nightly.59.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.59.1",
+      "version": "0.2.0-nightly.59.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.57.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.57.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-05T15:59:46Z",
+      "tag": "nightly-0.2.0-nightly.58.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.58.1",
+      "version": "0.2.0-nightly.58.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.56.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.56.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-04T15:11:24Z",
+      "tag": "nightly-0.2.0-nightly.57.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.57.1",
+      "version": "0.2.0-nightly.57.1"
+    },
+    {
+      "channel": "nightly",
+      "notes": "Compared with [0.2.0-nightly.55.1](https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.55.1).\n\n**Routine rebuild — no new source commits.** This rebuild uses the same application and firmware source as the previous release. Build tools or packaging may still differ.",
+      "published_at": "2026-12-03T07:52:24Z",
+      "tag": "nightly-0.2.0-nightly.56.1",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.56.1",
+      "version": "0.2.0-nightly.56.1"
+    },
+    {
+      "channel": "stable",
+      "notes": "**Initial stable release.** This is the first published release on this channel.",
+      "published_at": "2026-10-20T20:47:00Z",
+      "tag": "v0.2.0",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/v0.2.0",
+      "version": "0.2.0"
     }
   ],
   "nightly": {
     "checksums": {
       "name": "SHA256SUMS.txt",
-      "size": 1555,
-      "updated_at": "2026-10-20T12:05:59Z",
-      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.8.1/SHA256SUMS.txt"
+      "size": 1559,
+      "updated_at": "2026-12-13T22:02:49Z",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.66.1/SHA256SUMS.txt"
     },
     "installers": {
       "macos_arm64": {
-        "name": "aarch64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.8.1_aarch64.dmg",
-        "size": 2593512,
-        "updated_at": "2026-10-20T12:05:56Z",
-        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.8.1/aarch64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.8.1_aarch64.dmg"
+        "name": "aarch64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.66.1_aarch64.dmg",
+        "size": 2616684,
+        "updated_at": "2026-12-13T22:02:47Z",
+        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.66.1/aarch64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.66.1_aarch64.dmg"
       },
       "macos_x64": {
-        "name": "x86_64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.8.1_x64.dmg",
-        "size": 2771667,
-        "updated_at": "2026-10-20T12:05:58Z",
-        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.8.1/x86_64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.8.1_x64.dmg"
+        "name": "x86_64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.66.1_x64.dmg",
+        "size": 2797880,
+        "updated_at": "2026-12-13T22:02:48Z",
+        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.66.1/x86_64-apple-darwin-Teensy-Panel-Nightly_0.2.0-nightly.66.1_x64.dmg"
       },
       "windows_x64": {
-        "name": "x86_64-pc-windows-msvc-Teensy-Panel-Nightly_0.2.0-nightly.8.1_x64-setup.exe",
-        "size": 219178052,
-        "updated_at": "2026-10-20T12:06:07Z",
-        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.8.1/x86_64-pc-windows-msvc-Teensy-Panel-Nightly_0.2.0-nightly.8.1_x64-setup.exe"
+        "name": "x86_64-pc-windows-msvc-Teensy-Panel-Nightly_0.2.0-nightly.66.1_x64-setup.exe",
+        "size": 301556441,
+        "updated_at": "2026-12-13T22:02:58Z",
+        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/nightly-0.2.0-nightly.66.1/x86_64-pc-windows-msvc-Teensy-Panel-Nightly_0.2.0-nightly.66.1_x64-setup.exe"
       }
     },
-    "published_at": "2026-10-20T12:06:09Z",
-    "tag": "nightly-0.2.0-nightly.8.1",
-    "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.8.1",
-    "version": "0.2.0-nightly.8.1"
+    "published_at": "2026-12-13T22:03:00Z",
+    "tag": "nightly-0.2.0-nightly.66.1",
+    "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/nightly-0.2.0-nightly.66.1",
+    "version": "0.2.0-nightly.66.1"
   },
   "repository": "venkatkidambi/teensy-panel-releases",
   "schema_version": 1,
-  "stable": null
+  "stable": {
+    "checksums": {
+      "name": "SHA256SUMS.txt",
+      "size": 1443,
+      "updated_at": "2026-12-14T21:52:07Z",
+      "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/v0.2.1/SHA256SUMS.txt"
+    },
+    "installers": {
+      "macos_arm64": {
+        "name": "aarch64-apple-darwin-Teensy-Panel_0.2.1_aarch64.dmg",
+        "size": 2614297,
+        "updated_at": "2026-12-14T21:52:05Z",
+        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/v0.2.1/aarch64-apple-darwin-Teensy-Panel_0.2.1_aarch64.dmg"
+      },
+      "macos_x64": {
+        "name": "x86_64-apple-darwin-Teensy-Panel_0.2.1_x64.dmg",
+        "size": 2792874,
+        "updated_at": "2026-12-14T21:52:06Z",
+        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/v0.2.1/x86_64-apple-darwin-Teensy-Panel_0.2.1_x64.dmg"
+      },
+      "windows_x64": {
+        "name": "x86_64-pc-windows-msvc-Teensy-Panel_0.2.1_x64-setup.exe",
+        "size": 301554538,
+        "updated_at": "2026-12-14T21:52:19Z",
+        "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/download/v0.2.1/x86_64-pc-windows-msvc-Teensy-Panel_0.2.1_x64-setup.exe"
+      }
+    },
+    "published_at": "2026-12-14T21:52:21Z",
+    "tag": "v0.2.1",
+    "url": "https://github.com/venkatkidambi/teensy-panel-releases/releases/tag/v0.2.1",
+    "version": "0.2.1"
+  }
 }
